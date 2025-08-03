@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "question": "What is the capital of France?",
+    "options": ["Paris", "Rome", "Berlin", "Madrid"],
+    "answer": "Paris"
+  },
+  {
+    "id": 2,
+    "question": "Which language is used to style web pages?",
+    "options": ["HTML", "JQuery", "CSS", "XML"],
+    "answer": "CSS"
+  },
+  {
+    "id": 3,
+    "question": "What year was JavaScript created?",
+    "options": ["1995", "1996", "2000", "1990"],
+    "answer": "1995"
+  },
+  {
+    "id": 4,
+    "question": "What does CPU stand for?",
+    "options": ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Central Processor Unit"],
+    "answer": "Central Processing Unit"
+  },
+  {
+    "id": 5,
+    "question": "Which is the correct extension of JavaScript files?",
+    "options": [".js", ".java", ".jsx", ".json"],
+    "answer": ".js"
+  },
+  {
+    "id": 6,
+    "question": "Which HTML tag is used to define an internal style sheet?",
+    "options": ["<style>", "<css>", "<script>", "<head>"],
+    "answer": "<style>"
+  },
+  {
+    "id": 7,
+    "question": "Which of the following is not a JavaScript framework?",
+    "options": ["React", "Angular", "Vue", "Django"],
+    "answer": "Django"
+  },
+  {
+    "id": 8,
+    "question": "Inside which HTML element do we put the JavaScript?",
+    "options": ["<script>", "<js>", "<javascript>", "<code>"],
+    "answer": "<script>"
+  },
+  {
+    "id": 9,
+    "question": "How do you write 'Hello World' in an alert box?",
+    "options": ["alertBox('Hello World');", "msg('Hello World');", "alert('Hello World');", "msgBox('Hello World');"],
+    "answer": "alert('Hello World');"
+  },
+  {
+    "id": 10,
+    "question": "Which company developed JavaScript?",
+    "options": ["Microsoft", "Netscape", "Google", "Oracle"],
+    "answer": "Netscape"
+  }
+]

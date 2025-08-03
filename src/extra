@@ -1,0 +1,496 @@
+function Clock(){
+const [time, setTime]=useState(0);
+const [running, setRunning]=useState(false);
+
+let interval
+useEffect(()=>{
+
+if(running){
+interval=setInterval(()=>{
+  setTime((ptime)=>ptime+1);
+},1000)}
+
+return ()=>clearInterval(interval)
+},[running])
+
+
+
+const handleStartStop=()=>{
+  setRunning((prev)=>!prev)
+}
+
+const handleReset=()=>{
+  setRunning(false);
+  setTime(0)
+}
+return (
+<>
+
+<div>
+  {time} seconds
+  <button onClick={handleStartStop}>Start</button>
+  <button onClick={handleReset} >reset</button>
+</div>
+</>
+)
+}
+
+
+function TodoList(){
+   const[task,setTask]=useState("")
+   const [todo,setTodo]=useState([])
+
+   const handleAdd=()=>{
+    if(task.trim()==="") return
+
+    const newTask={
+      id:Date.now(),
+      text:task,
+      completed:false
+    }
+
+    setTodo([...todo,newTask])
+    setTask("")
+   }
+
+   const handleDelete=(id)=>{
+    setTodo(todo.filter((todos)=>todos.id!==id))
+   }
+
+   const HandleToggle=(id)=>{
+    setTodo(todo.map((todos)=>todos.id===id ?{
+      ...todos,completed:!todos.completed
+    }:todos))
+   }
+
+   return (
+  <>
+    <div>
+      <input
+        type="text"
+        value={task}
+        onChange={(e) => setTask(e.target.value)}
+      />
+      <button onClick={handleAdd}>Add</button>
+    </div>
+
+    <ul>
+      {todo.map((todos) => (
+        <li key={todos.id} className={todos.completed ? "completed" : ""}>
+          <span onClick={() => HandleToggle(todos.id)} style={{ cursor: "pointer" }}>
+            {todos.text}
+          </span>
+          <button onClick={() => handleDelete(todos.id)}>X</button>
+        </li>
+      ))}
+    </ul>
+  </>
+);
+}
+
+
+function Validation(){
+  const[form, setFrom]=useState({
+    name:"",
+    email:"",
+    password:"",
+    confirmPassword:""
+
+  })
+  
+  const [error,setError]=useState({})
+
+  const handleChange=(e)=>{
+    setFrom({...form,[e.target.name]:e.target.value})
+
+    setError({...error,[e.target.name]:""})
+  }
+
+  const validate=()=>{
+    const newErrors={}
+
+    if (form.name.trim()=="") newErrors.name='Name is required'
+    if (!form.email.includes("@")) newErrors.email="Email is invalid"
+
+
+    if(form.password.length<6) newErrors.password=" password length is less than 6"
+
+    if(form.password!=form.confirmPassword) newErrors.confirmPassword="passwords do not match"
+return newErrors
+  }
+
+  const handleSubmit=(e)=>{
+    e.preventDefault();
+
+    const newErrors=validate()
+    if(Object.keys(newErrors).length>0){
+      setError(newErrors);
+    }
+
+    else{
+      alert("form submitted")
+      setFrom({ name: "", email: "", password: "", confirmPassword: ""})
+    }
+
+  }
+return(
+  <>
+  <form onSubmit={handleSubmit}>
+
+  <label>Name: </label>
+<input name="name" value={form.name} onChange={handleChange}  type="text"></input>
+<p>{error.name}</p>
+<label>Email: </label>
+<input name="email" value={form.email} onChange={handleChange}  type="text"></input>
+<p>{error.email}</p>
+
+<label>Password: </label>
+<input name="password" value={form.password} onChange={handleChange}  type="text"></input>
+<p>{error.password}</p>
+<label>Confirm Password: </label>
+<input name="confirmPassword" value={form.confirmPassword} onChange={handleChange}  type="text"></input>
+<p>{error.confirmPassword}</p>
+<button type='Submit'>submit</button>
+  </form>
+  </>
+)
+
+}
+function Blogs(){
+  const [sortType, setSortType] = useState("");
+
+  const [blog,setBlog]=useState("");
+  const[list,setList]=useState([]);
+
+  const[editId, setEditId]=useState()
+  const[editText,setEditText]=useState("")
+
+  const handleAdd=()=>{
+    if(blog.trim()==="") return "invalid please dont leave empty"
+
+
+  
+  const newBlog={
+    id:Date.now(),
+    text:blog,
+    createdAt:Date.now()
+
+  }
+
+
+  setList([...list,newBlog])
+  setBlog("")
+
+  }
+const handleDelete=(id)=>{
+  setList(list.filter((l)=>l.id!=id))
+}
+
+ const handleEdit = (id, text) => {
+    setEditId(id);
+    setEditText(text);
+  };
+
+  const handleSave = () => {
+    const updatedList = list.map((l) =>
+      l.id === editId ? { ...l, text: editText } : l
+    );
+    setList(updatedList);
+    setEditId(null);
+    setEditText("");
+  };
+const sortedList = [...list].sort((a, b) => {
+  if (sortType === "newest") return new Date(b.createdAt) - new Date(a.createdAt);
+  if (sortType === "oldest") return new Date(a.createdAt) - new Date(b.createdAt);
+  if (sortType === "az") return a.text.localeCompare(b.text);
+  if (sortType === "za") return b.text.localeCompare(a.text);
+  return 0;
+});
+
+
+return(<>
+<div>
+  <p>Enter a blog</p>
+  <input name="blog" value={blog} type="text"  onChange={(e) => setBlog(e.target.value)}></input>
+  <button onClick={handleAdd}>Add</button>
+  <select onChange={(e) => setSortType(e.target.value)}>
+  <option value="newest">Newest First</option>
+  <option value="oldest">Oldest First</option>
+  <option value="az">A-Z</option>
+  <option value="za">Z-A</option>
+</select>
+
+</div>
+
+<ul>
+  {sortedList.map((L)=>(
+    <li key={L.id}>
+
+    {editId==L.id ? (
+      <>
+<input value={editText} onChange={(e)=>setEditText(e.target.value)} />
+
+<button onClick={handleSave}>Save</button>
+</>
+    ):(
+      <>
+      {L.text}
+<button onClick={()=>handleDelete(L.id)}>Delete</button>
+<button onClick={()=>handleEdit(L.id,L.text)}>Edit</button>
+</>
+    )}
+
+    </li>
+  ))
+
+  }
+</ul>
+
+</>)
+
+}
+
+function Coin(){
+  const [one,setOne]=useState(0)
+
+  const [zero,setZero]=useState(0)
+
+  const [flip,setFlip]=useState();
+
+  const handleFlip=()=>{
+    const r=Math.floor(Math.random() * 2)
+    setFlip(r)
+    
+
+    if(r===1){
+      setOne(one=>one+1)
+    }
+    else{
+      setZero(zero=>zero+1)
+    }
+  }
+
+  return(
+
+   
+    <>
+           {flip !== undefined && (
+        <img src={flip === 0 ? "/head.png" : "/tail.png"} width="150px" alt="Coin" />
+      )}
+    <button onClick={handleFlip}>Flip coin</button>
+<p>{flip}</p>
+    <div> 
+      <p>Times of head{zero}</p>
+      <p>Times of tail {one}</p>
+    </div>
+    </>
+  )
+
+}
+
+function Dice(){
+  const[dice, setDice]=useState()
+
+  const handleDice=()=>{
+    const r=Math.floor(Math.random() * 6)+1
+    setDice(r)
+  }
+
+  const getDiceImage=()=>{
+    if(dice===1) return "/1.png";
+    if(dice===2) return "/2.png";
+     if(dice===3) return "/3.png";
+
+       if(dice===4) return "/4.png";
+          if(dice===5) return "/5.png";
+          else return "/6.png";
+  }
+
+  return(
+    <>
+    <button onClick={handleDice}>Roll a dice</button>
+<img src={getDiceImage()}
+    
+>
+     </img>
+    <p>Dice:{dice}</p>
+    </>
+  )
+}
+
+
+function GuessNumber(){
+
+  const[guess,setGuess]=useState("")
+  const[number,setNumber]=useState()
+const [res,setRes]=useState("")
+const[tryNo,setTryNo]=useState(5);
+
+  useEffect(() => {
+const r=Math.floor(Math.random() * 20) + 1
+  setNumber(r);
+  console.log(r)
+  
+}, []);
+
+
+  const handleGuess=()=>{
+    
+    setTryNo(prev=>prev-1);
+    if(tryNo===1){
+      const r=Math.floor(Math.random() * 20) + 1
+  setNumber(r);
+   console.log(r)
+  
+   setTryNo(5)
+
+   
+    }
+    if(Number(guess)===number){
+      setRes("Correct guess!")
+      const r=Math.floor(Math.random() * 20) + 1
+  setNumber(r);
+   console.log(r)
+      setTryNo(5);
+    }
+    else{
+      setRes("Incorrect guess")
+      
+    }
+setGuess("")
+  }
+
+  const handleRetry=()=>{
+const r=Math.floor(Math.random() * 20) + 1
+  setNumber(r);
+   console.log(r)
+   setTryNo(5)
+   setRes("")
+  }
+  return(
+    <>
+     <input
+        type="text"
+        value={guess}
+        onChange={(e) => setGuess(e.target.value)}
+      />
+      <button onClick={handleGuess}>Guess</button>
+      <button onClick={handleRetry}>Retry</button>
+      <p>only have left {tryNo} chances</p>
+      <p>{res}</p>
+      </>
+  )
+
+}
+
+
+function ExpenseTracr(){
+
+//list of expense and income , type of expense , total of each type, date
+const [totalIncome,setTotalIncome]=useState("")
+const [income,setIncome]=useState(0)
+const [incomeList,setIncomeList]=useState([])
+const [incomeDate ,setIncomeDate]=useState("")
+
+const [expense,setExpense] =useState("");
+const [totalExpense,setTotalExpense]=useState(0)
+const [expenseList,setExpenseList]=useState([])
+const [expenseDate,setExpenseDate]=useState("")
+const [expenseType,setExpenseType]=useState("")
+const [left,setLeft]=useState(0)
+
+const handleIncomeDate=(e)=>{
+  setIncomeDate(e.target.value)
+}
+const handleIncomeInput=(e)=>{
+  setTotalIncome(e.target.value);
+}
+
+const handleIncomeAdd=()=>{
+  
+  setIncome((prev)=>prev+Number(totalIncome))
+  setLeft((prev)=>prev+Number(totalIncome))
+  setIncomeList((prev)=>[...prev,{date:incomeDate,amount:totalIncome}])
+  setTotalIncome("")
+  setIncomeDate("")
+
+}
+const total={};
+const handleExpenseInput=(e)=>{
+setExpense(e.target.value)
+
+}
+
+const handleExpenseDate=(e)=>{
+  setExpenseDate(e.target.value)
+}
+
+const handleExpenseType=(e)=>{
+  setExpenseType(e.target.value)
+}
+
+
+const handleExpenseAdd=()=>{
+  setTotalExpense((prev)=>prev+Number(expense))
+   setLeft((prev)=>prev-Number(expense))
+setExpenseList((prev)=>[...prev,{date:expenseDate,amount:expense,type:expenseType}])
+  setExpense("")
+ 
+}
+   const totals={};
+  for (const item of expenseList) {
+  if (totals[item.type]) {
+    totals[item.type] += Number(item.amount);
+  } else {
+    totals[item.type] = Number(item.amount);
+  }
+}
+return (
+  <>
+  <div>
+    <input type='date' name="incomeDate" value={incomeDate} onChange={handleIncomeDate}></input>
+  <input type="number" name="totalIncome" value={totalIncome} onChange={handleIncomeInput}></input>
+  <button onClick={handleIncomeAdd}>Add total income</button>
+  <p>total income :{income}</p>
+  <ul>
+    {incomeList.map((i,index)=>(
+      <li key={index}>
+       Date: {i.date}
+       Amount:{i.amount}
+
+      </li>
+    ))}
+  </ul>
+
+  </div>
+  <div>
+    <input type="date" name="expenseDate" value={expenseDate} onChange={handleExpenseDate}></input>
+     <input type="number" name="expense" value={expense} onChange={handleExpenseInput}></input>
+     <input type="text" name="expenseType" value={expenseType} onChange={handleExpenseType}></input>
+  <button onClick={handleExpenseAdd}>Add expense</button>
+  <p>total expense :{totalExpense}</p>
+  
+
+  <ul>
+    {expenseList.map((l,index)=>(
+      <li key={index}>
+        Date : {l.date} ||
+        Amount : {l.amount}||
+        Type : {l.type}
+      </li>
+    ))}
+  </ul>
+  <p>Expense of each Type</p>
+  <ul>
+    {Object.entries(totals).map(([type, total], index) => (
+  <p key={index}>
+    {type}: ₹{total}
+  </p>
+))}
+
+  </ul>
+  </div>
+ money left: {left}
+  </>
+)
+}
