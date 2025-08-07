@@ -1,78 +1,88 @@
 import { useState,useEffect } from 'react';
+import axios from 'axios'
 
 function ExpenseTracer(){
 const [totalIncome,setTotalIncome]=useState("")
-const [income, setIncome] = useState(() => {
-    return Number(localStorage.getItem("totalIncomeValue")) || 0;
-  });
-const [incomeList,setIncomeList]=useState(() => {
-    return JSON.parse(localStorage.getItem("incomeList")) || [];
-  })
+const [income, setIncome] = useState(0);
+
 const [incomeDate ,setIncomeDate]=useState("")
 
 const [expense,setExpense] =useState("");
 const [totalExpense, setTotalExpense] = useState(() => {
     return Number(localStorage.getItem("totalExpenseValue")) || 0;
   });
-const [expenseList, setExpenseList] = useState(() => {
-    return JSON.parse(localStorage.getItem("expenseList")) || [];
-  });
+
 const [expenseDate,setExpenseDate]=useState("")
 const [expenseType,setExpenseType]=useState("")
-const [left, setLeft] = useState(() => {
-    return Number(localStorage.getItem("leftValue")) || 0;
-  });
-const handleIncomeDate=(e)=>{
-  setIncomeDate(e.target.value)
-}
-const handleIncomeInput=(e)=>{
-  setTotalIncome(e.target.value);
-}
-useEffect(() => {
-    localStorage.setItem("incomeList", JSON.stringify(incomeList));
-    localStorage.setItem("totalIncomeValue", income);
-  }, [incomeList, income]);
-
-  useEffect(() => {
-    localStorage.setItem("expenseList", JSON.stringify(expenseList));
-    localStorage.setItem("totalExpenseValue", totalExpense);
-  }, [expenseList, totalExpense]);
-
-  useEffect(() => {
-    localStorage.setItem("leftValue", left);
-  }, [left]);
+const [left, setLeft] = useState(0);
+// const handleIncomeDate=(e)=>{
+//   setIncomeDate(e.target.value)
+// }
+// const handleIncomeInput=(e)=>{
+//   setTotalIncome(e.target.value);
+// }
 
 
-const handleIncomeAdd=()=>{
   
-  setIncome((prev)=>prev+Number(totalIncome))
-  setLeft((prev)=>prev+Number(totalIncome))
-  setIncomeList((prev)=>[...prev,{date:incomeDate,amount:totalIncome}])
+  
+
+const handleIncomeAdd= async()=>{
+  try{
+    await axios.post("http://localhost:3000/income",{
+      date:incomeDate,
+      amount:Number(totalIncome)
+    })
+    // setIncome((prev)=>prev+Number(totalIncome))
+  // setLeft((prev)=>prev+Number(totalIncome))
+
   setTotalIncome("")
   setIncomeDate("")
+  }
+
+  catch(err){
+console.log(err)
+  }
+
+
+  
 
 }
 const total={};
-const handleExpenseInput=(e)=>{
-setExpense(e.target.value)
+// const handleExpenseInput=(e)=>{
+// setExpense(e.target.value)
 
+// }
+
+// const handleExpenseDate=(e)=>{
+//   setExpenseDate(e.target.value)
+// }
+
+// const handleExpenseType=(e)=>{
+//   setExpenseType(e.target.value)
+// }
+
+
+const handleExpenseAdd= async()=>{
+try {
+  await axios.post("http://localhost:3000/expense",{
+    date:expenseDate,
+    amount:Number(expense),
+    type:expenseType
+
+  })
+  // setTotalExpense((prev)=>prev+Number(expense))
+  //  setLeft((prev)=>prev-Number(expense))
+
+  setExpense("");        
+setExpenseDate("");
+setExpenseType("");
+
+
+}catch(err){
+  console.log(err);
 }
 
-const handleExpenseDate=(e)=>{
-  setExpenseDate(e.target.value)
-}
-
-const handleExpenseType=(e)=>{
-  setExpenseType(e.target.value)
-}
-
-
-const handleExpenseAdd=()=>{
-  setTotalExpense((prev)=>prev+Number(expense))
-   setLeft((prev)=>prev-Number(expense))
-setExpenseList((prev)=>[...prev,{date:expenseDate,amount:expense,type:expenseType}])
-  setExpense("")
- 
+  
 }
  return (
     <>
