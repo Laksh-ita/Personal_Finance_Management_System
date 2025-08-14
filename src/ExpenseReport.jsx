@@ -1,8 +1,9 @@
 import { useState,useEffect } from 'react';
 import axios from 'axios';
-
+import "./ExpenseReport.scss";
 
 function ExpenseReport() {
+    const token = localStorage.getItem("token");
   const [sortType, setSortType] = useState("none");
   const [type,setType] =useState("all");
   const [types,setTypes]=useState([])
@@ -24,7 +25,13 @@ const [utype,setUType]=useState("")
 
 
 useEffect(()=>{
-  axios.get("http://localhost:3000/expense-types")
+  axios.get("http://localhost:3000/expense/types",
+     {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  }
+  )
   .then(res=>
     setTypes(res.data.map(item=>item.type)))
     .catch(err=> console.log(err));
@@ -34,9 +41,15 @@ useEffect(()=>{
   fetchExpenses()
 },[type,month,year,sort,sortDate])
 const fetchExpenses = () => {
-const url = `http://localhost:3000/expenses/${type}/${month}/${year}?sort=${sort}&sortDate=${sortDate}`;
+const url = `http://localhost:3000/expense/${type}/${month}/${year}?sort=${sort}&sortDate=${sortDate}`;
 
-  axios.get(url)
+  axios.get(url,
+     {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  }
+  )
   .then(res=>setExpenseList(res.data))
   .catch(err=> console.log)
 }
@@ -52,7 +65,11 @@ const url = `http://localhost:3000/expenses/${type}/${month}/${year}?sort=${sort
 useEffect(()=>{
 
   const url = `http://localhost:3000/expense/total/${type}/${month}/${year}`
-axios.get(url)
+axios.get(url, {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  })
   .then(res=>setTotal(res.data[0].total))
   .catch(err=>console.log(err))
 
@@ -71,7 +88,12 @@ const handleSave= async(id)=>{
     date:udate,
     amount:Number(uamount),
     type:(utype)
-  })
+  }, {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  }
+)
 fetchExpenses()
   setEdit(null)
 }catch(err){
@@ -81,7 +103,11 @@ fetchExpenses()
 
 const handleDelete=async(id)=>{
   try{
-   await axios.delete(`http://localhost:3000/expense/delete/${id}`)
+   await axios.delete(`http://localhost:3000/expense/delete/${id}`, {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  })
 
    fetchExpenses()
   }
@@ -101,15 +127,16 @@ catch(err){
 // }; fetchExpenseList()
 // },[])
 return (
-    <div>
-      <h2>📉 Expense Report</h2>
-      {/* <label>Sort By: </label>
-      <select onChange={(e) => setSortType(e.target.value)} value={sortType}>
-        <option value="none">None</option>
-        <option value="amount">Amount</option>
-        <option value="date">Date</option>
-      </select> */}
-<label>Month:</label>
+  <>
+    <div className='container'>
+      <div>
+
+     <h3>Expenses</h3>
+      {/* <h2>📉 Expense Report</h2> */}
+     
+<div className='sort' >
+  <div>
+<label>Month: </label>
 <select value={month} onChange={e=>setMonth(e.target.value)}>
   <option value="0">None</option>
   <option value="01">January</option>
@@ -125,12 +152,15 @@ return (
   <option value="11">November</option>
   <option value="12">December</option>
 </select>
+</div>
 
-<label>Year:</label>
+<div>
+<label>Year: </label>
 <input type="text" value={year} onChange={e=> setYear(e.target.value)} />
 
+</div>
 
-
+<div>
  <label>Filter by Type: </label>
       <select value={type} onChange={e => setType(e.target.value)}>
         <option value="all">All</option>
@@ -138,41 +168,59 @@ return (
           <option key={i} value={t}>{t}</option>
         ))}
       </select>
-      <ul>
-
-<label>Filter amount</label>
+   </div>  
+<div>
+<label>Filter by amount: </label>
 <select value={sort} onChange={e=>setSort(e.target.value)} disabled={sortDate!="none"}>
   <option value="none">None</option>
   <option value="asc">Amount:Low to High</option>
     <option value="desc">Amount:High to Low</option>
 </select>
-or
-<label>Filter date</label>
+
+</div>
+
+<div>
+<label>Filter by date: </label>
 <select value={sortDate} onChange={e=>setSortDate(e.target.value)} disabled={sort!="none"}>
   <option value="none">None</option>
   <option value="asc">Date:Low to High</option>
     <option value="desc">Date:High to Low</option>
 </select>
 
+</div>
 
+
+</div>
+<div className='list'>
+  <ul>
         {expenseList.map((item, i) => (
           <li key={item.id}>
-            {edit===item.id?<div><input type="date" value={udate} onChange={(e)=>setUDate(e.target.value)}></input> 
+            {edit===item.id?<div className='optionedit'><input type="date" value={udate} onChange={(e)=>setUDate(e.target.value)}></input> 
             <input type="number" value={uamount} onChange={(e)=>setUAmount(e.target.value)}></input> 
             <input type="text" value={utype} onChange={(e)=>setUType(e.target.value)}></input> 
 
             <button onClick={()=>handleSave(item.id)}>Save</button>
-            </div>:<div><p>Date: {item.date.slice(0,10)} — Amount: ₹{item.amount} — Type: {item.type}</p>
+            </div>:<div className='item'><p>Date: {item.date.slice(0,10)} — Amount: ₹{item.amount} — Type: {item.type}</p>
+              <div>
             <button onClick={()=>handleEdit(item)}>Edit</button> 
             <button onClick={()=>handleDelete(item.id)}>Delete</button>
-            </div>}
+</div>            </div>}
            
             
           </li>
         ))}
       </ul>
-      <p>Total is :₹{total}</p>
-    </div>
+      </div>
+
+      </div>
+     
+      <div className='total'>
+        
+      <p>Total Amount:₹{total}</p>
+      </div>
+      
+      </div>
+    </>
   );
 }
 

@@ -1,8 +1,10 @@
 import { useState,useEffect} from 'react';
 import axios from 'axios';
 // import { useLocation } from 'react-router-dom';
-
+import "./ExpenseReport.scss"
 function IncomeReport() {
+
+    const token = localStorage.getItem("token");
   const [sortType, setSortType] = useState("none");
 const [incomeList,setIncomeList]=useState([])
 
@@ -20,7 +22,14 @@ const [udate,setUDate]=useState("")
 const [uamount,setUAmount]=useState("")
   const fenchIncomeList=async()=>{
     try{
-      const res=await axios.get(`http://localhost:3000/income/${month}/${year}?sort=${sort}&sortDate=${sortDate}`)
+      const res=await axios.get(`http://localhost:3000/income/${month}/${year}?sort=${sort}&sortDate=${sortDate}`,
+
+         {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  }
+      )
       setIncomeList(res.data);
     }catch(err){
       console.log(err);
@@ -33,7 +42,14 @@ useEffect(()=>{
 },[month,year,sort,sortDate])
 
 useEffect(()=>{
-  axios.get(`http://localhost:3000/income/total/${month}/${year}`)
+  axios.get(`http://localhost:3000/income/total/${month}/${year}`,
+     {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  }
+
+  )
   .then(res=>setTotal(res.data[0].total))
   .catch(err=>console.log(err))
 })
@@ -49,7 +65,12 @@ const handleSave=async(id)=>{
       {
         date:udate,
         amount:Number(uamount)
-      }
+      },
+       {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  }
     )
      fenchIncomeList()
      setEditId(null)
@@ -61,7 +82,13 @@ const handleSave=async(id)=>{
 
 const handleDelete= async(id)=>{
     try{
-      await axios.delete(`http://localhost:3000/income/delete/${id}`)
+      await axios.delete(`http://localhost:3000/income/delete/${id}`,
+         {
+headers:{
+  Authorization:`Bearer ${token}`
+}
+  }
+      )
       fenchIncomeList()
 
     }
@@ -72,8 +99,11 @@ const handleDelete= async(id)=>{
 }
 
   return (
+    <div className='container'>
+      <div>
+        <h3>Incomes</h3>
+   <div className='sort'>
     <div>
-   
 <label>Month:</label>
 <select value={month} onChange={e=>setMonth(e.target.value)}>
   <option value="0">None</option>
@@ -90,42 +120,55 @@ const handleDelete= async(id)=>{
   <option value="11">November</option>
   <option value="12">December</option>
 </select>
+</div>
 
+<div>
 <label>Year:</label>
 <input type="text" value={year} onChange={e=> setYear(e.target.value)} />
+</div>
 
-<label>Filter amount</label>
+<div>
+<label>Filter by amount:</label>
 <select value={sort} onChange={e=>setSort(e.target.value)} disabled={sortDate!="none"}>
   <option value="none">None</option>
   <option value="asc">Amount:Low to High</option>
     <option value="desc">Amount:High to Low</option>
 </select>
-or
-<label>Filter date</label>
+</div>
+
+<div>
+<label>Filter by date:</label>
 <select value={sortDate} onChange={e=>setSortDate(e.target.value)} disabled={sort!="none"}>
   <option value="none">None</option>
   <option value="asc">Date:Low to High</option>
     <option value="desc">Date:High to Low</option>
 </select>
+</div>
 
-
+</div>
+<div className='list'> 
       <ul>
         {incomeList.map((item, i) => (
          <li key={item.id}>
-            {editId===item.id?<div><input type="date" value={udate} onChange={(e)=>setUDate(e.target.value)}></input> 
+            {editId===item.id?<div className='optionedit'><input type="date" value={udate} onChange={(e)=>setUDate(e.target.value)}></input> 
             <input type="number" value={uamount} onChange={(e)=>setUAmount(e.target.value)}></input> 
             <button onClick={()=>handleSave(item.id)}>Save</button>
-            </div>:<div><p>Date: {item.date.slice(0,10)} — Amount: ₹{item.amount}</p>
+            </div>:<div className='item'><p>Date: {item.date.slice(0,10)} — Amount: ₹{item.amount}</p>
+            <div>
             <button onClick={()=>handleEdit(item)}>Edit</button> 
             <button onClick={()=>handleDelete(item.id)}>Delete</button>
+            </div>
             </div>}
            
             
           </li>
         ))}
       </ul>
-
+  </div>
+</div>
+<div className='total'>
       <p>Total amount:{total}</p>
+      </div>
     </div>
   );
 }

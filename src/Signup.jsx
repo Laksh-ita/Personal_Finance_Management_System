@@ -1,7 +1,7 @@
 import axios from "axios";
 import {useState,useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
-
+import "./Signup.scss"
 
 function Signup(){
 
@@ -17,7 +17,7 @@ function Signup(){
   const signup= async(e)=>{
     e.preventDefault()
 try{
-    await axios.post('http://localhost:3000/signup',form);
+    await axios.post('http://localhost:3000/auth/signup',form);
     alert("User Created")
 
 
@@ -55,8 +55,8 @@ return newErrors
   
 return(
   <>
- <div>
-
+ <div className="signupContainer">
+<div className="secondContainer">
   <label>Name: </label>
 <input name="name" value={form.name} onChange={handleChange}  type="text"></input>
 <p>{error.name}</p>
@@ -70,7 +70,8 @@ return(
 <label>Confirm Password: </label>
 <input name="confirmPassword" value={form.confirmPassword} onChange={handleChange}  type="text"></input>
 <p>{error.confirmPassword}</p>
-<button onClick={signup}>submit</button>
+<button onClick={signup}>Sign Up</button>
+ </div>
  </div>
   </>
 )

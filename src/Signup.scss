@@ -1,0 +1,41 @@
+.signupContainer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    height: 100vh;
+font-size: 20px;
+flex-direction: column;
+.secondContainer{
+
+    // border:1px solid black; 
+    padding: 2rem;
+    border-radius: 10px;
+    background-color: 	#a5c3e3;
+    position: relative;
+
+    width:30%;
+}
+
+    input{
+padding:7px;
+position:absolute;
+right:3rem;
+background-color: 	whitesmoke;
+border: none;
+border-radius: 7px;
+
+    }
+
+    button{
+        padding:7px;
+        border: none;
+border-radius: 7px;
+font-size: 1rem;
+
+&:hover{
+    cursor: pointer;
+    background-color: rgb(228, 235, 239);
+}
+    }
+}

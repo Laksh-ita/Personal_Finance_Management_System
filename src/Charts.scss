@@ -1,0 +1,35 @@
+.chart-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    flex-direction: column;
+margin-top: 50px;
+
+    .chart-input{
+        margin: 20px;
+        display: flex;
+        flex-direction: row;
+    gap:20px;
+    background-color: #C1D8F0;
+    padding: 12px;
+    border-radius: 7px;
+       input{
+        background-color:#F0F8FF;
+        padding:7px;
+        font-size: 15px;
+          border-radius: 7px;
+        
+          border:none;
+       }
+       select{
+         background-color:#F0F8FF;
+        padding:7px;
+        font-size: 15px;
+        border-radius: 7px;
+          border:none;
+       }
+    }
+
+}
