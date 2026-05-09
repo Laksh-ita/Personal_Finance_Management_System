@@ -8,8 +8,8 @@ Visualize financial data using interactive chart (Recharts)
 Separate tracking of income and expenses for better budgeting
 
 
-**Tech Stack**
-Frontend: React.js (Vite), SCSS
+**Tech Stack**<br>
+Frontend: React.js (Vite), SCSS 
 Backend: Node.js, Express.js
 Database: MySQL
 Authentication: JWT, bcrypt
