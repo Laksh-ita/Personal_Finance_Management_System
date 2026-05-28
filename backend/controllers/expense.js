@@ -42,7 +42,7 @@ const user_id=req.user.id
    
     else if(month==="0" || month==="none"){
         q="SELECT * FROM expenselist WHERE type=? AND YEAR(date)=? AND user_id=?"
-        params=[type,year],user_id
+        params=[type,year,user_id]
     }
     else{
         q="SELECT * FROM expenselist WHERE type= ? AND MONTH(date)=? AND YEAR(date)=? AND user_id=?"

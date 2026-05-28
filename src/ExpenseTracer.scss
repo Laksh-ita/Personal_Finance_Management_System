@@ -1,56 +1,149 @@
 
 
-.containerr{
-display: flex;
- justify-content: center;
-align-items: center;
+// .containerr{
+// display: flex;
+//  justify-content: center;
+// align-items: center;
 
-flex-direction: column;
-height: 100vh;
-// width: 100vw;
+// flex-direction: column;
+// height: 100vh;
+// // width: 100vw;
 
-.AddIncome{
-display: flex;
-   gap:15px ;
-   margin:10px;
-   border:1px solid black;
-   padding:10px;
-   width: fit-content;
-   border-radius: 7px;
+// .AddIncome{
+// display: flex;
+//    gap:15px ;
+//    margin:10px;
+//    border:1px solid black;
+//    padding:10px;
+//    width: fit-content;
+//    border-radius: 7px;
 
    
    
-    input{
-        padding:7px;
-        font-size: 15px;
-        border:1px solid gainsboro;
-        background-color: aliceblue;
-        border-radius: 7px;
+//     input{
+//         padding:7px;
+//         font-size: 15px;
+//         border:1px solid gainsboro;
+//         background-color: aliceblue;
+//         border-radius: 7px;
         
-    }
+//     }
 
-button{
-    border-radius: 10px;
-    border:none;
-    background-color:rgb(88, 224, 88);
-    font-size: 15px;
+// button{
+//     border-radius: 10px;
+//     border:none;
+//     background-color:rgb(88, 224, 88);
+//     font-size: 15px;
  
 
-    &:hover{
+//     &:hover{
+//         cursor: pointer;
+//         background-color: #44b344;
+//         transition: background-color 0.3s ease;
+//     }
+
+// }
+// #addexpensebutton{
+//     background-color: rgb(228, 105, 105);
+
+//     &:hover{
+// background-color: rgb(230, 71, 71);
+//     }
+// }
+// }
+
+
+// }
+.containerr {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f0f4f8;
+
+  h3 {
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a2341;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .AddIncome {
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    margin-bottom: 4px;
+    border: 1px solid #dde3ee;
+    padding: 20px 24px;
+    width: fit-content;
+    border-radius: 8px;
+    background-color: #ffffff;
+
+    input[type="date"],
+    input[type="number"],
+    input[type="text"] {
+      padding: 0 13px;
+      height: 40px;
+      font-size: 14px;
+      color: #3a5a8c;
+      background-color: #eef3fb;
+      border: 1.5px solid #dde3ee;
+      border-radius: 6px;
+      outline: none;
+      color-scheme: light;
+      -webkit-text-fill-color: #3a5a8c;
+      transition: border-color 0.15s, box-shadow 0.15s;
+
+      &::placeholder {
+        color: #94aac8;
+      }
+
+      &:focus {
+        border-color: #2b6cb0;
+        background-color: #e6eef9;
+        box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.1);
+      }
+
+      &[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(35%) sepia(40%) saturate(500%) hue-rotate(190deg);
         cursor: pointer;
-        background-color: #44b344;
-        transition: background-color 0.3s ease;
+      }
     }
 
-}
-#addexpensebutton{
-    background-color: rgb(228, 105, 105);
+    button {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 6px;
+      border: none;
+      background-color: #276749;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color 0.15s;
+      white-space: nowrap;
 
-    &:hover{
-background-color: rgb(230, 71, 71);
+      &:hover {
+        background-color: #1e4f37;
+      }
     }
-}
-}
 
+    #addexpensebutton {
+      background-color: #9b2335;
 
+      &:hover {
+        background-color: #7a1a28;
+      }
+    }
+  }
 }
