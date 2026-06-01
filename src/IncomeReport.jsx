@@ -9,7 +9,7 @@ function IncomeReport() {
 const [incomeList,setIncomeList]=useState([])
 
 const [month,setMonth]=useState("0")
-const [year,setYear]=useState("2025")
+const [year,setYear]=useState("2026")
 
 const[sort,setSort]=useState("none")
 const[sortDate,setSortDate]=useState("none")
@@ -56,7 +56,10 @@ headers:{
 
 const handleEdit=(item)=>{
   setEditId(item.id)
-  setUDate(item.date.slice(0, 10))
+ setUDate(
+    new Date(item.date)
+      .toLocaleDateString("en-CA")
+  );
   setUAmount(item.amount)
 }
 const handleSave=async(id)=>{
@@ -146,7 +149,13 @@ headers:{
 </div>
 
 </div>
-<div className='list'> 
+{/* <div className='list'> 
+  <div className='tableHeader'>
+    <span>Date</span>
+    <span>Amount</span>
+
+    <span>Actions</span>
+  </div>
       <ul>
         {incomeList.map((item, i) => (
          <li key={item.id}>
@@ -164,10 +173,46 @@ headers:{
           </li>
         ))}
       </ul>
+  </div> */}
+
+  <div className='list'> 
+  <div className='tableHeader income-header'>
+    
+    <span>Date</span>
+    <span>Amount</span>
+    <span>Actions</span>
   </div>
+
+  <ul>
+    {incomeList.map((item) => (
+      <li key={item.id}>
+        {editId === item.id ? (
+          <div className='optionedit'>
+            <input type="date" value={udate} onChange={(e) => setUDate(e.target.value)} />
+            <input type="number" value={uamount} onChange={(e) => setUAmount(e.target.value)} />
+            <button onClick={() => handleSave(item.id)}>Save</button>
+          </div>
+        ) : (
+          <div className="item itemincome">
+            <span> {new Date(item.date)
+                .toLocaleDateString("en-GB")
+                .replace(/\//g, "-")}</span>
+            <span>₹{item.amount}</span>
+            <div>
+              <button onClick={() => handleEdit(item)}>Edit</button>
+              <button onClick={() => handleDelete(item.id)}>Delete</button>
+            </div>
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
 </div>
 <div className='total'>
-      <p>Total amount:{total}</p>
+<p>
+  Total Amount: <span style={{ color: "green" }}>₹{total}</span>
+</p>
       </div>
     </div>
   );

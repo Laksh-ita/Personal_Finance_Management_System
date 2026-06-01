@@ -36,14 +36,14 @@ catch(err){
         <>
 
         <div className="loginContainer">
-        <div className="loginsecondContainer">
+        <div className="loginsecondContainer" >
            <span>
 <label>Email: </label>
-        <input value={email} onChange={(e)=>setEmail(e.target.value)}></input>
+        <input value={email} onChange={(e)=>setEmail(e.target.value)} type="email"></input>
           </span>
        <span>
 <label>Password: </label>
-        <input value={password} onChange={(e)=>setPassword(e.target.value)}></input> 
+        <input value={password} onChange={(e)=>setPassword(e.target.value)} type="text" ></input> 
        </span>
         <button onClick={login}>Login</button>
 

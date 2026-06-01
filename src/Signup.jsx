@@ -14,20 +14,40 @@ function Signup(){
 
   })
 
-  const signup= async(e)=>{
-    e.preventDefault()
-try{
-    await axios.post('http://localhost:3000/auth/signup',form);
-    alert("User Created")
+//   const signup= async(e)=>{
+//     e.preventDefault()
+// try{
+//     await axios.post('http://localhost:3000/auth/signup',form);
+//     alert("User Created")
 
 
-navigate("/login")
-}
-catch(err){
-    alert("Sign up failed")
-    console.log(err)
-}
+// navigate("/login")
+// }
+// catch(err){
+//     alert("Sign up failed")
+//     console.log(err)
+// }
+//   }
+const signup = async (e) => {
+  e.preventDefault();
+
+  const validationErrors = validate();
+
+  if (Object.keys(validationErrors).length > 0) {
+    setError(validationErrors);
+    return;
   }
+
+  try {
+    await axios.post("http://localhost:3000/auth/signup", form);
+
+    alert("User Created");
+    navigate("/login");
+  } catch (err) {
+    alert("Sign up failed");
+    console.log(err);
+  }
+};
   
   const [error,setError]=useState({})
 
@@ -40,13 +60,13 @@ catch(err){
   const validate=()=>{
     const newErrors={}
 
-    if (form.name.trim()=="") newErrors.name='Name is required'
+    if (form.name.trim()==="") newErrors.name='Name is required'
     if (!form.email.includes("@")) newErrors.email="Email is invalid"
 
 
     if(form.password.length<6) newErrors.password=" password length is less than 6"
 
-    if(form.password!=form.confirmPassword) newErrors.confirmPassword="passwords do not match"
+    if(form.password!==form.confirmPassword) newErrors.confirmPassword="passwords do not match"
 return newErrors
   }
 
@@ -56,22 +76,22 @@ return newErrors
 return(
   <>
  <div className="signupContainer">
-<div className="secondContainer">
+<form className="secondContainer" onSubmit={signup}>
   <label>Name: </label>
-<input name="name" value={form.name} onChange={handleChange}  type="text"></input>
+<input name="name" value={form.name} onChange={handleChange}  type="text" required></input>
 <p>{error.name}</p>
 <label>Email: </label>
-<input name="email" value={form.email} onChange={handleChange}  type="text"></input>
+<input name="email" value={form.email} onChange={handleChange}  type="email" required></input>
 <p>{error.email}</p>
 
 <label>Password: </label>
-<input name="password" value={form.password} onChange={handleChange}  type="text"></input>
+<input name="password" value={form.password} onChange={handleChange}  type="text" required></input>
 <p>{error.password}</p>
 <label>Confirm Password: </label>
-<input name="confirmPassword" value={form.confirmPassword} onChange={handleChange}  type="text"></input>
+<input name="confirmPassword" value={form.confirmPassword} onChange={handleChange}  type="text" required></input>
 <p>{error.confirmPassword}</p>
-<button onClick={signup}>Sign Up</button>
- </div>
+<button>Sign Up</button>
+ </form>
  </div>
   </>
 )

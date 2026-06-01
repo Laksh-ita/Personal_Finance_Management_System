@@ -11,7 +11,7 @@ const [expenseList, setExpenseList] = useState([]);
 const [total,setTotal]=useState(0);
 
 const [month,setMonth]=useState("0");
-const [year,setYear]=useState("2025");
+const [year,setYear]=useState("2026");
 const [sort,setSort] =useState("none")
 const [sortDate, setSortDate]=useState("none")
 
@@ -77,7 +77,11 @@ headers:{
 
 const handleEdit = (item) => {
   setEdit(item.id);
-  setUDate(item.date.slice(0, 10));       // Trim to "YYYY-MM-DD"
+  // setUDate(item.date.slice(0, 10));       // Trim to "YYYY-MM-DD"
+   setUDate(
+    new Date(item.date)
+      .toLocaleDateString("en-CA")
+  );
   setUAmount(item.amount);
   setUType(item.type);
 };
@@ -191,16 +195,16 @@ return (
 
 
 </div>
-<div className='list'>
+{/* <div className='list'>
   <ul>
         {expenseList.map((item, i) => (
           <li key={item.id}>
-            {edit===item.id?<div className='optionedit'><input type="date" value={udate} onChange={(e)=>setUDate(e.target.value)}></input> 
+            {edit===item.id?<div className='optionedit'><input type="date" value={udate} onChange={(e)=>setUDate(new Date(item.date).toISOString().split("T")[0])}></input> 
             <input type="number" value={uamount} onChange={(e)=>setUAmount(e.target.value)}></input> 
             <input type="text" value={utype} onChange={(e)=>setUType(e.target.value)}></input> 
 
             <button onClick={()=>handleSave(item.id)}>Save</button>
-            </div>:<div className='item'><p>Date: {item.date.slice(0,10)} — Amount: ₹{item.amount} — Type: {item.type}</p>
+            </div>:<div className='item'><p>Date: {new Date(item.date).toLocaleDateString("en-GB").replace(/\//g, "-")} — Amount: ₹{item.amount} — Type: {item.type}</p>
               <div>
             <button onClick={()=>handleEdit(item)}>Edit</button> 
             <button onClick={()=>handleDelete(item.id)}>Delete</button>
@@ -210,13 +214,82 @@ return (
           </li>
         ))}
       </ul>
-      </div>
+      </div> */}
+
+      <div className='list'>
+
+  <div className='tableHeader'>
+    <span>Date</span>
+    <span>Amount</span>
+    <span>Type</span>
+    <span>Actions</span>
+  </div>
+
+  <ul>
+    {expenseList.map((item) => (
+      <li key={item.id}>
+        {edit === item.id ? (
+          <div className='optionedit'>
+            <input
+              type="date"
+              value={udate}
+              onChange={(e) => setUDate(e.target.value)}
+            />
+
+            <input
+              type="number"
+              value={uamount}
+              onChange={(e) => setUAmount(e.target.value)}
+            />
+
+            <input
+              type="text"
+              value={utype}
+              onChange={(e) => setUType(e.target.value)}
+            />
+
+            <button onClick={() => handleSave(item.id)}>
+              Save
+            </button>
+          </div>
+        ) : (
+          <div className='item itemexpense'>
+
+            <span>
+              {new Date(item.date)
+                .toLocaleDateString("en-GB")
+                .replace(/\//g, "-")}
+            </span>
+
+            <span>₹{item.amount}</span>
+
+            <span>{item.type}</span>
+
+            <div>
+              <button onClick={() => handleEdit(item)}>
+                Edit
+              </button>
+
+              <button onClick={() => handleDelete(item.id)}>
+                Delete
+              </button>
+            </div>
+
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+
+</div>
 
       </div>
      
       <div className='total'>
         
-      <p>Total Amount:₹{total}</p>
+     <p>
+  Total Amount: <span style={{ color: "red" }}>₹{total}</span>
+</p>
       </div>
       
       </div>

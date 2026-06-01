@@ -20,7 +20,7 @@ const token =localStorage.getItem("token")
     const [income ,setIncome] =useState(0);
     const [expense,setExpense]=useState(0)
 const [month,setMonth]=useState("1")
-const [year,setYear]=useState("2025")
+const [year,setYear]=useState("2026")
 const type="all";
 
     useEffect(()=>{
@@ -49,7 +49,7 @@ const type="all";
             {
                 label: 'Amount',
                 data:[income,expense],
-                backgroundColor:["#4cafef", "#ff6384"]
+                backgroundColor:["#22c55e", "#ff6384"]
             }
         ]
     }
